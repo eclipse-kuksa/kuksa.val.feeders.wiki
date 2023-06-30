@@ -27,3 +27,12 @@ TODO: Describing version guidelines, when to increment major/minor version
 ## Create Docker releases
 
 TODO: Describe
+
+## Docker Version Matrix
+
+Component   | main | tagged | latest | other
+------------|------|--------|------- |------
+dbc2val | yes | yes | no | no
+gps     | yes | no | no | pr-34
+someip-feeder | no | no | yes (on latest main) | edge, sha...
+csv-provider | yes | no | no
