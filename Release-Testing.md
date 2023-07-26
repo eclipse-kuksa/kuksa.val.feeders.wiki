@@ -46,4 +46,75 @@ erik@debian3:~/kuksa.val.feeders/dbc2val$ ./dbcfeeder.py
 ...
 
 ```
+
+## Bidirectional DBC Feeder (TLS, Token)
+
+Keep broker running. Start dbcfeeder with changed config like above
+
+```
+erik@debian3:~/kuksa.val.feeders/dbc2val$ sudo ./createvcan.sh vcan0
+erik@debian3:~/kuksa.val.feeders/dbc2val$ ./dbcfeeder.py --val2dbc --dbc2val --use-socketcan
+```
+Test with client, possibly like here using installed kuksa-client
+```
+erik@debian3:~$ kuksa-client --ip 127.0.0.1 --port 55555 --protocol grpc  --cacertificate kuksa.val/kuksa_certificates/CA.pem --tls-server-name Server
+Welcome to Kuksa Client version 0.4.0
+...
+Secure gRPC channel connected.               
+Test Client> authorize kuksa.val/jwt/actuate-provide-all.token 
+"Authenticated"
+
+Test Client> setTargetValue Vehicle.Body.Mirrors.DriverSide.Pan 81
+OK
+
+Test Client> getValue Vehicle.Body.Mirrors.DriverSide.Pan         
+{
+    "path": "Vehicle.Body.Mirrors.DriverSide.Pan",
+    "value": {
+        "value": 80,
+        "timestamp": "2023-07-26T11:16:13.981634+00:00"
+    }
+}
+
+Test Client> 
+
+```
+
+## GPS
+
+See smoke test at https://github.com/eclipse/kuksa.val/wiki/Release-Testing
+
+## CSV
+
+CSV provider does not support authentication
+
+# Databroker (TLS; no token)
+
+```
+erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker -- --metadata ../data/vss-core/vss_release_4.0.json --tls-cert ../kuksa_certificates/Server.pem --tls-private-key ../kuksa_certificates/Server.key
+```
+
+## CSV Provider
+
+Run and expect something like below
+
+```
+erik@debian3:~/kuksa.val.feeders/csv_provider$ python provider.py --cacertificate /home/erik/kuksa.val/kuksa_certificates/CA.pem --tls-server-name Server
+INFO:kuksa_client.grpc:Using TLS with Root CA from /home/erik/kuksa.val/kuksa_certificates/CA.pem
+INFO:kuksa_client.grpc:No client certificates provided, mutual TLS not supported!
+INFO:kuksa_client.grpc.aio:Establishing secure channel
+INFO:kuksa_client.grpc.aio:Using TLS server name Server
+INFO:root:Starting to apply the signals read from signals.csv.
+INFO:root:Update target value of Vehicle.Chassis.ParkingBrake.IsEngaged to false
+INFO:root:Update current value of Vehicle.Chassis.ParkingBrake.IsEngaged to true
+INFO:root:Update current value of Vehicle.Speed to 27
+INFO:root:Update current value of Vehicle.Speed to 48
+INFO:root:Update current value of Vehicle.Speed to 24
+```
+
 # Server (TLS, Token)
+
+handled by smoke test at https://github.com/eclipse/kuksa.val/wiki/Release-Testing
+
+#Docker
+
