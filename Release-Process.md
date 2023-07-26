@@ -13,7 +13,7 @@ See [KUKSA.val release process](https://github.com/eclipse/kuksa.val/wiki/Releas
 A suggested approach when it is time to release a kuksa.val.feeder component is to:
 
 * Make sure that a stable new `kuksa-client`exists in [pypi](https://pypi.org/project/kuksa-client/#history).
-* Adapt all `requirements.in`, `requirements.txt` so they use the official version, for example `kuksa-client ~= 0.4.0` to assure that only `0.4` version can be used. Alternativetely we can keep `> 0.3` if we like to allow also even newer kuksa-clients, like `0.5`, but then we should anyway regenerate `requirements.txt` (with `pip-compile requirements.in` instead of `pip-compile --pre requirements.in`) to include an official version.
+* Adapt all `requirements.in`, `requirements.txt` (search for `requirements*` files) so they use the official version, for example `kuksa-client ~= 0.4.0` to assure that only `0.4` version can be used. Alternativetely we can keep `> 0.3` if we like to allow also even newer kuksa-clients, like `0.5`, but then we should anyway regenerate `requirements.txt` (with `pip-compile requirements.in` instead of `pip-compile --pre requirements.in`) to include an official version.
 * Review all *.in/*.txt-files; check if there is a need to do any update in dependencies. In the future check for known vulnerabilities
 * Remove all `--pre` statements from e.g. Dockerfile to make sure that not we by mistake get pre-releases. (*This should not be a problem for kuksa-client if we use strict versioning, but may be a problem for other packages*)
 
@@ -22,8 +22,7 @@ A suggested approach when it is time to release a kuksa.val.feeder component is 
 Preferred kuksa-client dependency criteria is:
 
 * `>=X.YaN` during development if we cannot use last released version, remeber to add `--pre` where needed
-* `>=X.Y` for master/main if using latest seems to work. Might be good for actual development on master/main
-* `==X.Y.Z` for releases, so that we can rebuild the same.
+* `~=X.Y` for releases and master/main, to make sure we use a compatible version. Upgrading shall always be a deliberate action
 
 This means - for a release we first change to a fix version, test, tag and release. Then we may change to a `>=`dependency.
 
