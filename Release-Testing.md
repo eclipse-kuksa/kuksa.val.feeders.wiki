@@ -1,3 +1,5 @@
+Release testing is done for components in status Beta/production/stable/mature at https://github.com/eclipse/kuksa.val/wiki/KUKSA.val-Component-Maturity.
+
 # Prerequisites
 
 * Kuksa-client PyPI package released
@@ -111,6 +113,30 @@ INFO:root:Update current value of Vehicle.Speed to 27
 INFO:root:Update current value of Vehicle.Speed to 48
 INFO:root:Update current value of Vehicle.Speed to 24
 ```
+
+## DDS-provider
+
+Test basically as described in https://github.com/eclipse/kuksa.val.feeders/blob/main/dds2val/README.md
+
+Start KML Replay. Start DDS Feeder
+
+```
+erik@debian3:~/kuksa.val.feeders/dds2val$ VDB_ROOT_CA_PATH=/home/erik/kuksa.val/kuksa_certificates/CA.pem VDB_TLS_SERVER_NAME=Server python3 ddsprovider.py
+```
+
+Verify with client that latitude updates frequently
+
+```
+Test Client> getValue Vehicle.CurrentLocation.Latitude
+{
+    "path": "Vehicle.CurrentLocation.Latitude",
+    "value": {
+        "value": 9.90499,
+        "timestamp": "2023-07-26T11:42:48.513418+00:00"
+    }
+}
+```
+
 
 # Server (TLS, Token)
 
