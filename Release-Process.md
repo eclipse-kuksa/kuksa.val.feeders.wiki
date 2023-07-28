@@ -65,6 +65,15 @@ currently:
 
 *Note: For SOMEIP no reason to build binaries, does not affect docker build!*
 
+## Create Github release
+
+For now we keep it simple and try to reuse kuksa.val format
+
+* Use the form `KUKSA.val.feeders 0.4.0 Release`
+* Tick the "Set as a pre-release" box
+* Select Previous release tag and generate release note 
+* Add a "What is new" section, make a summary based on git history
+
 ## Docker Version Matrix
 
 Component   | main | tagged | latest | other
