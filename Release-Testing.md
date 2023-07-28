@@ -144,3 +144,61 @@ handled by smoke test at https://github.com/eclipse/kuksa.val/wiki/Release-Testi
 
 #Docker
 
+## DBCFeeder
+
+Start KUKSA Databroker with TLS/Token. Edit dbcfeeder config like this (or create a copy first)
+
+(Yes, we might have been able to use some default ones existing embedded in kuksa-client for historical reasons, but that is not so interesting)
+
+```
+port = 55555
+tls = True
+root_ca_path=/cert/CA.pem
+tls_server_name=localhost
+token=/jwt/provide-all.token
+```
+
+Then run something like:
+
+```
+erik@debian3:~/vehicle_signal_specification$ docker run --net=host -e LOG_LEVEL=INFO -v /home/erik/kuksa.val/jwt:/jwt -v /home/erik/kuksa.val/kuksa_certificates:/cert -v /home/erik/kuksa.val.feeders/dbc2val/config:/config ghcr.io/eclipse/kuksa.val.feeders/dbc2val:0.4 --config /config/dbc_feeder_docker.ini 
+```
+## CSV Provider
+
+Run something like:
+
+```
+erik@debian3:~/vehicle_signal_specification$ docker pull ghcr.io/eclipse/kuksa.val.feeders/csv-provider:0.4
+erik@debian3:~/vehicle_signal_specification$ docker run --net=host -e LOG_LEVEL=INFO -v /home/erik/kuksa.val/kuksa_certificates:/cert ghcr.io/eclipse/kuksa.val.feeders/csv-provider:0.4 --cacertificate /cert/CA.pem --tls-server-name Server
+INFO:kuksa_client.grpc:Using TLS with Root CA from /cert/CA.pem
+INFO:kuksa_client.grpc:No client certificates provided, mutual TLS not supported!
+INFO:kuksa_client.grpc.aio:Establishing secure channel
+INFO:kuksa_client.grpc.aio:Using TLS server name Server
+INFO:root:Starting to apply the signals read from signals.csv.
+INFO:root:Update target value of Vehicle.Chassis.ParkingBrake.IsEngaged to false
+INFO:root:Update current value of Vehicle.Chassis.ParkingBrake.IsEngaged to true
+INFO:root:Update current value of Vehicle.Speed to 27
+INFO:root:Update current value of Vehicle.Speed to 48
+INFO:root:Update current value of Vehicle.Speed to 24
+```
+
+## GPS
+
+```
+erik@debian3:~/kuksa.val.feeders/gps2val$ docker run -it -p 2948:2948/udp --net=host -v /home/erik/kuksa.val/kuksa_certificates/:/cert ghcr.io/eclipse/kuksa.val.feeders/gps:0.4 --port 55555 --protocol grpc --ip 127.0.0.1 --cacertificate /cert/CA.pem --tls-server-name Server
+```
+
+## SOMEIP
+
+Alpha component, so we just test that it complains in an ordered fashion. No good test description exists
+
+```
+erik@debian3:~/kuksa.val.feeders/gps2val$ docker run -it --net=host ghcr.io/eclipse/kuksa.val.feeders/someip-feeder:0.4
+...
+2023-06-28 12:18:06.169767 [info] SOME/IP routing ready.
+# ActuatorSubscriber::Run: [info] Not connected
+# ActuatorSubscriber::Run: [info] Not connected
+# DataBrokerFeeder::Run: [info] Connecting to data broker [localhost:55555] ...
+# ActuatorSubscriber::Run: [info] Not connected
+...
+```
