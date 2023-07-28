@@ -35,15 +35,35 @@ File |  What to do
 
 ## Test
 
-TODO: Add acceptance criteria
+See [KUKSA Feeders Release testing](https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Testing)
 
 ## Tag repo
 
-TODO: Describing version guidelines, when to increment major/minor version
+```
+erik@debian3:~/kuksa.val.feeders$ git checkout erik_main
+Switched to branch 'erik_main'
+Your branch is behind 'upstream/main' by 4 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+erik@debian3:~/kuksa.val.feeders$ git rebase upstream/main
+Successfully rebased and updated refs/heads/erik_main.
+erik@debian3:~/kuksa.val.feeders$ git tag 0.4.0
+erik@debian3:~/kuksa.val.feeders$ git push upstream 0.4.0
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/eclipse/kuksa.val.feeders
+ * [new tag]         0.4.0 -> 0.4.0
+
+```
+
 
 ## Create Docker releases
 
-TODO: Describe
+Trigger manually for all packages we have at https://github.com/orgs/eclipse/packages?repo_name=kuksa.val.feeders
+by selecting the corresponding action in https://github.com/eclipse/kuksa.val.feeders/actions and trigger for the used tag.
+
+currently:
+![image](https://github.com/eclipse/kuksa.val.feeders/assets/30996601/aa4db1c8-a6a0-4a4c-933f-4eaaf6bbbc14)
+
+*Note: For SOMEIP no reason to build binaries, does not affect docker build!*
 
 ## Docker Version Matrix
 
