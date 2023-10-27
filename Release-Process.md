@@ -13,7 +13,7 @@ See [KUKSA.val release process](https://github.com/eclipse/kuksa.val/wiki/Releas
 A suggested approach when it is time to release a kuksa.val.feeder component is to:
 
 * Make sure that a stable new `kuksa-client`exists in [pypi](https://pypi.org/project/kuksa-client/#history).
-* Adapt all `requirements.in`, `requirements.txt` (search for `requirements*` files) so they use the official version, for example `kuksa-client ~= 0.4.0` to assure that only `0.4` version can be used. Alternativetely we can keep `> 0.3` if we like to allow also even newer kuksa-clients, like `0.5`, but then we should anyway regenerate `requirements.txt` (with `pip-compile requirements.in` instead of `pip-compile --pre requirements.in`) to include an official version.
+* Adapt all `requirements.in`, `requirements.txt` (search for `requirements*` files) so they use the official version, for example `kuksa-client ~= 0.4.0` to assure that only `0.4` version can be used. Alternativetely we can keep `> 0.3` if we like to allow also even newer kuksa-clients, like `0.5`, but then we should anyway regenerate `requirements.txt` (with `pip-compile -U requirements.in` instead of `pip-compile --pre requirements.in`) to include an official version.
 * Review all *.in/*.txt-files; check if there is a need to do any update in dependencies. In the future check for known vulnerabilities
 * Remove all `--pre` statements from e.g. `Dockerfile`and `*.yml` (search for `--pre` in all files) to make sure that not we by mistake get pre-releases. 
 
@@ -30,8 +30,11 @@ File |  What to do
 `*.in` | Regenerate `*.txt` with `pip-compile --pre requirements.in` or `pip-compile requirements.in`
 `Dockerfile` | Search for `pip install` and `pip3 install` and add/remove `--pre` as needed for installation of `requirements.txt`
 
-
-
+```
+find . -name "*.txt" -exec egrep -ni kuksa {} /dev/null \;
+find . -name "*.in" -exec egrep -ni kuksa {} /dev/null \;
+find . -name "Dockerfile" -exec egrep -ni pip {} /dev/null \;
+```
 
 ## Test
 
