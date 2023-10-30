@@ -148,7 +148,9 @@ Test Client> getValue Vehicle.CurrentLocation.Latitude
 
 handled by smoke test at https://github.com/eclipse/kuksa.val/wiki/Release-Testing
 
-#Docker
+# Docker
+
+This shall preferably be testes twice, first with local builds, then with official ones!
 
 ## DBCFeeder
 
@@ -171,7 +173,13 @@ erik@debian3:~/vehicle_signal_specification$ docker run --net=host -e LOG_LEVEL=
 ```
 ## CSV Provider
 
-Run something like:
+Build locally
+
+```
+docker build -f Dockerfile --progress=plain --build-arg TARGETPLATFORM=linux/amd64 -t csv-provider:latest .
+```
+
+Run something like (against broker using TLS but not auth):
 
 ```
 erik@debian3:~/vehicle_signal_specification$ docker pull ghcr.io/eclipse/kuksa.val.feeders/csv-provider:0.4
@@ -192,6 +200,12 @@ INFO:root:Update current value of Vehicle.Speed to 24
 
 ```
 erik@debian3:~/kuksa.val.feeders/gps2val$ docker run -it -p 2948:2948/udp --net=host -v /home/erik/kuksa.val/kuksa_certificates/:/cert ghcr.io/eclipse/kuksa.val.feeders/gps:0.4 --port 55555 --protocol grpc --ip 127.0.0.1 --cacertificate /cert/CA.pem --tls-server-name Server
+```
+
+or
+
+```
+docker run -it -p 2949:2949/udp --net=host -v /home/erik/kuksa.val/kuksa_certificates/:/cert gpsd_feeder --port 55555 --protocol grpc --ip 127.0.0.1 --cacertificate /cert/CA.pem --tls-server-name Server --gpsd_port 2949
 ```
 
 ## SOMEIP
