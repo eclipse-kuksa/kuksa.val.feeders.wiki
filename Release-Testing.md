@@ -57,9 +57,15 @@ Keep broker running. Start dbcfeeder with changed config like above
 erik@debian3:~/kuksa.val.feeders/dbc2val$ sudo ./createvcan.sh vcan0
 erik@debian3:~/kuksa.val.feeders/dbc2val$ ./dbcfeeder.py --val2dbc --dbc2val --use-socketcan
 ```
+If failures, make sure `net-tools` is installed
+
+```
+erik@debian3:~/kuksa.val.feeders/dbc2val$ sudo apt install net-tools
+```
+
 Test with client, possibly like here using installed kuksa-client
 ```
-erik@debian3:~$ kuksa-client --ip 127.0.0.1 --port 55555 --protocol grpc  --cacertificate kuksa.val/kuksa_certificates/CA.pem --tls-server-name Server
+erik@debian3:~$ kuksa-client [--ip 127.0.0.1 --port 55555 --protocol grpc](grpcs://127.0.0.1:55555)  --cacertificate kuksa.val/kuksa_certificates/CA.pem --tls-server-name Server
 Welcome to Kuksa Client version 0.4.0
 ...
 Secure gRPC channel connected.               
