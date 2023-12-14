@@ -1,3 +1,5 @@
+*Note! dbc2val currently being migrated to new [repo](https://github.com/eclipse-kuksa/kuksa-can-provider), instructions here partially outdated!*
+
 This page describes the release process for artifacts in this repository. The term release here refers to
 
 * Testing content and when passed tag the repository
