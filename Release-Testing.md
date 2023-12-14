@@ -202,11 +202,24 @@ INFO:root:Update current value of Vehicle.Speed to 24
 erik@debian3:~/kuksa.val.feeders/gps2val$ docker run -it -p 2948:2948/udp --net=host -v /home/erik/kuksa.val/kuksa_certificates/:/cert ghcr.io/eclipse/kuksa.val.feeders/gps:0.4 --port 55555 --protocol grpc --ip 127.0.0.1 --cacertificate /cert/CA.pem --tls-server-name Server
 ```
 
-or
+or with port 2949
 
 ```
 docker run -it -p 2949:2949/udp --net=host -v /home/erik/kuksa.val/kuksa_certificates/:/cert gpsd_feeder --port 55555 --protocol grpc --ip 127.0.0.1 --cacertificate /cert/CA.pem --tls-server-name Server --gpsd_port 2949
 ```
+
+In general, if you see something like:
+
+```
+2023-12-14 08:01:28,291 INFO gpsfeeder: Number of VSS messages sent so far: 1
+2023-12-14 08:01:28,315 INFO gpsfeeder: Number of VSS messages sent so far: 2
+2023-12-14 08:01:29,355 INFO gpsfeeder: Number of VSS messages sent so far: 4
+2023-12-14 08:01:29,438 INFO gpsfeeder: Number of VSS messages sent so far: 8
+2023-12-14 08:01:30,714 INFO gpsfeeder: Number of VSS messages sent so far: 16
+2023-12-14 08:01:33,085 INFO gpsfeeder: Number of VSS messages sent so far: 32
+```
+
+... then life is fine!
 
 ## SOMEIP
 
