@@ -1,3 +1,5 @@
+*Moving of dbcval to new [repo](https://github.com/eclipse-kuksa/kuksa-can-provider/wiki/Release-Testing) in progress*
+
 Release testing is done for components in status Beta/production/stable/mature at https://github.com/eclipse/kuksa.val/wiki/KUKSA.val-Component-Maturity.
 
 # Prerequisites
