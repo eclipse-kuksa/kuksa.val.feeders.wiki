@@ -1,0 +1,11 @@
+For general instructions see [kuksa.val wiki](https://github.com/eclipse/kuksa.val/wiki/Proposal-for-splitting-of-KUKSA.val)
+
+
+# DDS Feeder
+
+
+Used command:
+
+```
+erik@debian4:~/migration/kuksa.val$ ~/git-filter-repo/git-filter-repo --path .github/workflows/pre-commit.yml --path .github/workflows/check_license.yml --path .github/workflows/kuksa_dds_feeder.yml --path README.md --path .pre-commit-config.yaml  --path LICENSE.txt --path .flake8 --path doc --path dds2val
+```
