@@ -14,3 +14,6 @@ Then
 * Move all in dds2val to root
 * Rename LICENSE.txt to LICENSE
 * Update and rename kuksa_dds_feeder.yml
+
+We do not publish docker packages :-)
+So no need to let Eclipse maintainers set packages as public
