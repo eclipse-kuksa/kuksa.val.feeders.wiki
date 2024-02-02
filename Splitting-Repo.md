@@ -44,7 +44,9 @@ Add this to build action:
 permissions:
   packages: write
 ```
-## TODO
 
-* Change docker link in README
-* Change docker name? kuksa-gps-provider/gps-provider
+## Removal from feeder
+
+* subdir
+* action
+* adapt main README
