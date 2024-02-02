@@ -37,6 +37,13 @@ Then
 We do  publish docker packages :-)
 So  need to let Eclipse maintainers set packages as public
 
+Add this to build action:
+
+```
+# Needed as default_workflow_permissions is "read"
+permissions:
+  packages: write
+```
 ## TODO
 
 * Change docker link in README
