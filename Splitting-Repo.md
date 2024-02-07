@@ -63,3 +63,18 @@ Then
 * Move all in csv_provider to root
 * Rename LICENSE.txt to LICENSE
 * Update kuksa_csv_provider.yml
+
+
+# SOMEIP Provider
+
+
+```
+erik@debian4:~/migration/kuksa.val.feeders$ --path .github/workflows/pre-commit.yml --path .github/workflows/check_license.yml --path .github/workflows/someip2val_build.yml --path README.md --path .pre-commit-config.yaml  --path LICENSE.txt --path doc --path someip2val
+
+```
+
+Then
+* Move all in csv_provider to root
+* Rename LICENSE.txt to LICENSE
+* Rename someip2val_build.yml and update
+* Remove python-related stuff from pre-commit
