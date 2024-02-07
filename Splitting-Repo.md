@@ -50,3 +50,16 @@ permissions:
 * subdir
 * action
 * adapt main README
+
+# CSV Provider
+
+
+```
+erik@debian4:~/migration/kuksa.val.feeders$ ~/git-filter-repo/git-filter-repo --path .github/workflows/pre-commit.yml --path .github/workflows/check_license.yml --path .github/workflows/kuksa_csv_provider.yml --path README.md --path .pre-commit-config.yaml  --path LICENSE.txt --path .flake8 --path .gitignore --path doc --path csv_provider
+
+```
+
+Then
+* Move all in csv_provider to root
+* Rename LICENSE.txt to LICENSE
+* Update kuksa_csv_provider.yml
